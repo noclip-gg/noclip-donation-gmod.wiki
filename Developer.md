@@ -6,7 +6,7 @@ Here are all the functions included.
 **Description:** Has the server check against the API for any new purchases. Calls the NoClipStoreCheck hook internally.
 
 ## [SERVER] NoClip.Store.Core.Error(error)
-**Description:** Has the server check against the API for any new purchases. Calls the NoClipStoreCheck hook internally.
+**Description:** Register an internal error with the store. Currently this just prints a message to console, but could be used for persistent logging errors in the future.
 **Arguments:**
 | Arguments | Type | Description |
 | ---------- | ------ | ------ |
