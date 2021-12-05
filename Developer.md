@@ -32,14 +32,41 @@ Here are all the functions included.
 **Arguments:**
 | Arguments | Type | Description |
 | ---------- | ------ | ------ |
-| eventID  | string| The unique ID for this event |
+| eventID  | string | The unique ID for this event |
 
 ## [CLIENT] NoClip.Store.UI.Notification(msg)
 **Description:** Render a new notification to the client. This function does not respect the queue.
 **Arguments:**
 | Arguments | Type | Description |
 | ---------- | ------ | ------ |
-| msg | string| The message to show |
+| msg | string | The message to show |
 
 ## [CLIENT] NoClip.Store.Notifications.Next()
 **Description:** Have the next notification in the queue show. If a notification is already active, this will silently fail.
+
+# Hooks
+
+## [SERVER] NoClipStoreCheck
+**Description:** Called whenever the server checks for new purchases.
+**Arguments:**
+| Arguments | Type | Description |
+| ---------- | ------ | ------ |
+| msg | table | The raw response from the API, converted from JSON to a table |
+
+## [SERVER] NoClipStorePreEventProcess
+**Description:** Called whenever an event is about to be processed. Returning ``false`` will prevent this event from processing. The even however, will still be attempted to process again on next check. In order to prevent this, you will need to mark the event as processed yourself. You can do this by calling ``NoClip.Store.Core.EventMarkProcessed(eventID)`` with the eventID.
+**Arguments:**
+| Arguments | Type | Description |
+| ---------- | ------ | ------ |
+| eventID | string | The unique ID for this event |
+| receiver | player | The player receiving the rewards |
+| data | table | All of the data received from the API for this event |
+
+## [SERVER] NoClipStorePostEventProcess
+**Description:** Called after an event has been processed and all actions are complete. You can use this to do extra actions.
+**Arguments:**
+| Arguments | Type | Description |
+| ---------- | ------ | ------ |
+| eventID | string | The unique ID for this event |
+| receiver | player | The player receiving the rewards |
+| data | table | All of the data received from the API for this event |
