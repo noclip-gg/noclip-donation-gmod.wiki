@@ -1,4 +1,4 @@
-Here are all the functions included.
+Here are all the functions and hooks included.
 
 # Functions
 
